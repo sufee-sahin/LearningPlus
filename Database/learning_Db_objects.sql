@@ -114,3 +114,36 @@ BEGIN
     )
 END
 GO
+USE [ELearningPlus]
+GO
+
+IF NOT EXISTS (
+    SELECT 1
+    FROM sys.tables
+    WHERE name = 'trnDoubtReplies'
+      AND schema_id = SCHEMA_ID('discussion')
+)
+BEGIN
+    CREATE TABLE [discussion].[trnDoubtReplies]
+    (
+        [intDoubtReplyID] INT IDENTITY(1,1) NOT NULL,
+        [intDoubtID] INT NOT NULL,
+        [intUserID] UNIQUEIDENTIFIER NOT NULL,
+        [txtReply] NVARCHAR(MAX) NOT NULL,
+        [dtCreated] DATETIME2(7) NOT NULL DEFAULT (SYSUTCDATETIME()),
+        [dtLastModified] DATETIME2(7) NULL,
+        [flagActive] BIT NOT NULL DEFAULT ((1)),
+
+        CONSTRAINT PK_trnDoubtReplies
+            PRIMARY KEY ([intDoubtReplyID]),
+
+        CONSTRAINT FK_trnDoubtReplies_trnDoubts
+            FOREIGN KEY ([intDoubtID])
+            REFERENCES [discussion].[trnDoubts] ([intDoubtID]),
+
+        CONSTRAINT FK_trnDoubtReplies_mstUsers
+            FOREIGN KEY ([intUserID])
+            REFERENCES [auth].[mstUsers] ([intUserID])
+    )
+END
+GO
