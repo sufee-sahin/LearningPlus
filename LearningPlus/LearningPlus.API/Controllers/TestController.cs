@@ -1,10 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LearningPlus.API.Controllers
 {
-    [ApiController]
     [Route("api/[controller]")]
-    public class TesrController :ControllerBase
+    [ApiController]
+    public class TestController : ControllerBase
     {
         [HttpGet("test-exception")]
         public IActionResult TestException()
