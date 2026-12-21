@@ -1,4 +1,6 @@
 ﻿using LearningPlus.API.BusinessLogic.Interfaces;
+using LearningPlus.API.DTOs;
+using LearningPlus.API.DTOs.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -12,6 +14,36 @@ namespace LearningPlus.API.Controllers
         public AuthController(IAuthBL authBL)
         {
             _authBL = authBL;
+        }
+        // POST api/auth/student-registration
+        [HttpPost("student-registration")]
+        public async Task<IActionResult> Register(RegistrationDTO registrationDTO)
+        {
+            RegistrationResult result = await _authBL.RegisterUserAsync(registrationDTO);
+
+            switch (result.Status)
+            {
+                case RegistrationStatus.Success:
+                    return StatusCode(201, result.Message);
+
+                case RegistrationStatus.EmailAlreadyExists:
+                    return StatusCode(409, result.Message);
+
+                case RegistrationStatus.MobileAlreadyExists:
+                    return StatusCode(409, result.Message);
+
+                case RegistrationStatus.CredentialExists:
+                    return StatusCode(409, result.Message);
+
+                case RegistrationStatus.StudentRegistrationClosed:
+                    return StatusCode(403, result.Message);
+
+                case RegistrationStatus.RegistrationFailed:
+                    return StatusCode(500, result.Message);
+
+                default:
+                    return StatusCode(500, "Unexpected registration result.");
+            }
         }
     }
 }
