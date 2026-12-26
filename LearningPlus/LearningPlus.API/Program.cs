@@ -1,5 +1,6 @@
 using LearningPlus.API.BusinessLogic;
 using LearningPlus.API.BusinessLogic.Interfaces;
+using LearningPlus.API.Configuration;
 using LearningPlus.API.Data;
 using LearningPlus.API.DataAccess;
 using LearningPlus.API.DataAccess.Interfaces;
@@ -7,6 +8,8 @@ using LearningPlus.API.Filters;
 using LearningPlus.API.ModelBinder;
 using LearningPlus.API.Models;
 using LearningPlus.API.RouteConstraints;
+using LearningPlus.API.Services;
+using LearningPlus.API.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -49,26 +52,13 @@ builder.Services.AddDbContext<ELearningPlusDbContext>(options =>
 builder.Services.AddScoped<IAuthDAL, AuthDAL>(); // Register AuthDAL as a scoped service for IAuthDAL
 builder.Services.AddScoped<IAuthBL, AuthBL>(); // Register AuthBL as a scoped service for IAuthBL
 builder.Services.AddScoped<IPasswordHasher<MstUser>, PasswordHasher<MstUser>>();// Register PasswordHasher for MstUser
-builder.Services.AddTransient<CommaSeparatedStringListModelBinder>(); // Register the custom model binder
-builder.Services.Configure<RouteOptions>(options =>
-{
-    options.ConstraintMap["categoryCodeLength"] = typeof(CourseCategoryCodeConstraint);
-}); // Register the custom route constraint
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options =>
-{
-    options.TokenValidationParameters = new TokenValidationParameters
-    {
-        ValidateIssuerSigningKey = true,
-        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:SecretKey"]!)),
-        ValidateIssuer = true,
-        ValidIssuer = builder.Configuration["JwtSettings:Issuer"],
-        ValidateAudience = true,
-        ValidAudience = builder.Configuration["JwtSettings:Audience"],
-        ValidateLifetime = true,
-        ClockSkew = TimeSpan.Zero // Optional: Set clock skew to zero for immediate expiration
-    };
-    });
-    
+
+// Configure JWT authentication
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("JwtSettings"));
+
+//add token service
+builder.Services.AddScoped<ITokenService, TokenService>();
+
 var app = builder.Build();
 
 

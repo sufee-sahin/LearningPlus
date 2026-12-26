@@ -34,5 +34,19 @@ namespace LearningPlus.API.DataAccess
         {
             return await _context.MstRoles.FirstOrDefaultAsync(r => r.TxtRoleName == "Student" && r.FlagActive);
         }
+        public async Task<MstUser?> GetUserByEmailOrMobileAsync(string emailOrMobile)
+        {
+            MstUser? user;
+            bool iEmail = emailOrMobile.Contains("@");
+            if (iEmail)
+            {
+                user = await _context.MstUsers.AsNoTracking().Include(u=>u.IntRole).FirstOrDefaultAsync(u => u.TxtEmail == emailOrMobile);
+            }
+            else
+            {
+                user = await _context.MstUsers.AsNoTracking().Include(u=>u.IntRole).FirstOrDefaultAsync(u=>u.TxtMobileNo == emailOrMobile);
+            }
+            return user;
+        }
     }
 }

@@ -51,3 +51,21 @@
 2026-12-21 23:29:38.145 +05:30 [INF] HTTP POST /api/Auth/student-registration responded 409 in 39.1432 ms
 2026-12-21 23:30:09.023 +05:30 [INF] HTTP POST /api/Auth/student-registration responded 409 in 34.6849 ms
 2026-12-21 23:30:32.896 +05:30 [INF] HTTP POST /api/Auth/student-registration responded 409 in 45.3819 ms
+2026-12-26 14:26:58.616 +05:30 [INF] Starting LearningPlus API
+2026-12-26 14:27:02.094 +05:30 [INF] HTTP GET /swagger/index.html responded 304 in 140.3749 ms
+2026-12-26 14:27:02.937 +05:30 [INF] HTTP GET /swagger/index.js responded 304 in 3.2837 ms
+2026-12-26 14:27:03.549 +05:30 [INF] HTTP GET /swagger/index.css responded 304 in 614.8484 ms
+2026-12-26 14:27:03.554 +05:30 [INF] HTTP GET /swagger/swagger-ui.css responded 304 in 620.6143 ms
+2026-12-26 14:27:03.554 +05:30 [INF] HTTP GET /swagger/swagger-ui-standalone-preset.js responded 304 in 620.8535 ms
+2026-12-26 14:27:03.702 +05:30 [INF] HTTP GET /swagger/swagger-ui-bundle.js responded 304 in 767.8188 ms
+2026-12-26 14:27:04.200 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 11.7768 ms
+2026-12-26 14:29:32.809 +05:30 [INF] HTTP POST /api/Auth/student-registration responded 201 in 4992.6267 ms
+2026-12-26 14:30:45.226 +05:30 [ERR] HTTP POST /api/Auth/login responded 500 in 655.2812 ms
+2026-12-26 14:33:30.130 +05:30 [INF] Starting LearningPlus API
+2026-12-26 14:33:37.576 +05:30 [INF] HTTP GET /swagger/index.html responded 304 in 237.2074 ms
+2026-12-26 14:33:37.729 +05:30 [INF] HTTP GET /swagger/index.js responded 304 in 1.2901 ms
+2026-12-26 14:33:37.831 +05:30 [INF] HTTP GET /swagger/index.css responded 304 in 106.6493 ms
+2026-12-26 14:33:37.832 +05:30 [INF] HTTP GET /swagger/swagger-ui-standalone-preset.js responded 304 in 103.6385 ms
+2026-12-26 14:33:37.832 +05:30 [INF] HTTP GET /swagger/swagger-ui.css responded 304 in 113.9002 ms
+2026-12-26 14:33:37.913 +05:30 [INF] HTTP GET /swagger/swagger-ui-bundle.js responded 304 in 188.7296 ms
+2026-12-26 14:33:38.857 +05:30 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 27.1494 ms

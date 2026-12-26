@@ -45,5 +45,32 @@ namespace LearningPlus.API.Controllers
                     return StatusCode(500, "Unexpected registration result.");
             }
         }
+
+        // POST api/auth/login
+        [HttpPost("login")]
+        public async Task<IActionResult>Login([FromBody]LoginDTO loginDTO)
+        {
+            LoginResult result = await _authBL.LoginUserAsync(loginDTO);
+            switch (result.Status)
+            {
+                case LoginStatus.Success:
+                    LoginResponseDTO response = new LoginResponseDTO
+                    {
+                        UserId = result.User!.IntUserId,
+                        Email = result.User.TxtEmail,
+                        Role = result.User.IntRole.TxtRoleName,
+                        Token = result.Token
+
+                    };
+                    return Ok(response);
+                case LoginStatus.UserNotFound:
+                case LoginStatus.InvalidCredentials:
+                    return Unauthorized(new { message = "Invalid email/mobile or password." });
+                case LoginStatus.UserNotActive:
+                    return StatusCode(403, new { message = "User account is not active." });
+                default:
+                    return StatusCode(500, new { message = "Unexpected login result." });
+            }
+        }
     }
 }
