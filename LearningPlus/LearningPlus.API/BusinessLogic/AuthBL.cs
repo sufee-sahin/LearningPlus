@@ -5,6 +5,8 @@ using LearningPlus.API.BusinessLogic.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using LearningPlus.API.Models;
 using LearningPlus.API.DTOs.Results;
+using LearningPlus.API.Services.Interfaces;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion.Internal;
 
 namespace LearningPlus.API.BusinessLogic
 {
@@ -13,11 +15,14 @@ namespace LearningPlus.API.BusinessLogic
         // Dependency injection of the data access layer
         private readonly IAuthDAL _authDAL;
         private readonly IPasswordHasher<MstUser> _passwordHasher;
+        private readonly ITokenService _tokenService;
 
-        public AuthBL(IAuthDAL authDAL, IPasswordHasher<MstUser> passwordHasher)
+        //constructor to inject the dependencies
+        public AuthBL(IAuthDAL authDAL, IPasswordHasher<MstUser> passwordHasher, ITokenService tokenService)
         {
             _authDAL = authDAL;
             _passwordHasher = passwordHasher;
+            _tokenService = tokenService;
         }
 
         // Method to register a new user
@@ -103,6 +108,51 @@ namespace LearningPlus.API.BusinessLogic
                     Message = "Something went wrong. Please try again later."
                 };
             }
+        }
+        // Method to log in a user
+        public async Task<LoginResult> LoginUserAsync(LoginDTO loginDTO)
+        {
+            // Retrieve user by email or mobile
+            MstUser? user = await _authDAL.GetUserByEmailOrMobileAsync(loginDTO.EmailOrMobile);
+
+            // Check whether user exists
+            if (user == null)
+            {
+                return new LoginResult
+                {
+                    Status = LoginStatus.UserNotFound
+                };
+            }
+
+            // Check whether account is active
+            if (!user.FlagActive)
+            {
+                return new LoginResult
+                {
+                    Status = LoginStatus.UserNotActive
+                };
+            }
+
+            // Verify password
+            var passwordVerificationResult = _passwordHasher.VerifyHashedPassword(
+                user, user.TxtPasswordHash, loginDTO.Password);
+
+            if (passwordVerificationResult == PasswordVerificationResult.Failed)
+            {
+                return new LoginResult
+                {
+                    Status = LoginStatus.InvalidCredentials
+                };
+            }
+            string token = _tokenService.GenerateToken(user.IntUserId, user.TxtEmail, user.IntRole.TxtRoleName);
+
+            // Login successful
+            return new LoginResult
+            {
+                Status = LoginStatus.Success,
+                User = user,
+                Token = token
+            };
         }
     }
 }

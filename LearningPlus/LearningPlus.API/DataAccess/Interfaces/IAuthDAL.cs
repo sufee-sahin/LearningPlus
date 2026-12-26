@@ -10,5 +10,8 @@ namespace LearningPlus.API.DataAccess.Interfaces
         Task<bool> RegisterUserAsync(MstUser user);
         Task<MstRole?> GetStudentRoleAsync();
 
+        Task<MstUser?> GetUserByEmailOrMobileAsync(string emailOrMobile);
+       
+
     }
 }
