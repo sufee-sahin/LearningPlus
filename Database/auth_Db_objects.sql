@@ -100,3 +100,22 @@ BEGIN
     )
 END
 GO
+IF NOT EXISTS
+(
+    SELECT 1
+    FROM [auth].[mstRoles]
+    WHERE [txtRoleName] = 'Student'
+)
+BEGIN
+    INSERT INTO [auth].[mstRoles]
+    (
+        [txtRoleName],
+        [txtCreatedBy]
+    )
+    VALUES
+    (
+        'Student',
+        'System'
+    );
+END
+GO

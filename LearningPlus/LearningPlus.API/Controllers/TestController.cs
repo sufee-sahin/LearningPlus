@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LearningPlus.API.Controllers
@@ -11,6 +12,13 @@ namespace LearningPlus.API.Controllers
         public IActionResult TestException()
         {
             throw new Exception("Testing global exception filter");
+        }
+        //test authentication
+        [HttpGet("test-authentication")]
+        [Authorize]
+        public IActionResult TestAuthentication()
+        {
+            return Ok("Authentication successful!");
         }
     }
 }
